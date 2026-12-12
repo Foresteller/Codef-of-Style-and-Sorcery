@@ -1,124 +1,300 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8"/>
 
-    <title>Доспехи — Codex of Steel & Ash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Codex of Steel & Ash</title>
 
     <meta
-      name="description"
-      content="Сравнение исторических европейских доспехов и защитного снаряжения Dark Souls 3."
+            name="description"
+            content="Исследование средневекового вооружения, доспехов реальной истории и мира Dark Souls 3."
     />
+    <script src="scripts/main.js" defer></script>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles/variables.css" />
-    <link rel="stylesheet" href="styles/main.css" />
-  </head>
 
-  <body>
-    <header class="header">
-      <div class="container header__container">
+    <link rel="stylesheet" href="styles/variables.css"/>
+
+    <link rel="stylesheet" href="styles/base.css"/>
+    <link rel="stylesheet" href="styles/layout.css"/>
+    <link rel="stylesheet" href="styles/armor.css"/>
+</head>
+
+<body>
+<header class="header">
+    <div class="header__container container">
         <a href="index.html" class="header__logo">
-          <span aria-hidden="true">⚔️</span>
-          Codex of Steel & Ash
+            <span aria-hidden="true">⚔️</span>
+            Codex of Steel & Ash
         </a>
 
         <nav aria-label="Основная навигация">
-          <ul class="header__menu">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="history.html">История</a></li>
-            <li><a href="weapons.html">Оружейная</a></li>
-            <li>
-              <a href="armor.html" class="active" aria-current="page"
-                >Доспехи</a
-              >
-            </li>
-            <li><a href="spells.html">Гримуар</a></li>
-          </ul>
+            <ul class="header__menu">
+                <li>
+                    <a href="index.html">Главная </a>
+                </li>
+
+                <li><a href="history.html">История</a></li>
+
+                <li><a href="weapons.html">Оружейная</a></li>
+
+                <li>
+                    <a href="armor.html" class="active" aria-current="page"
+                    >Доспехи</a
+                    >
+                </li>
+
+                <li><a href="spells.html">Гримуар</a></li>
+            </ul>
         </nav>
 
         <button id="themeToggle" type="button" aria-label="Переключить тему">
-          🌙
+            🕯️
         </button>
-      </div>
-
-      <div class="filter-bar">
+    </div>
+</header>
+<main>
+    <section class="topic">
         <div class="container">
-          <span>Сеттинг:</span>
-
-          <button
-            class="filter-btn active"
-            type="button"
-            data-setting="all"
-            aria-pressed="true"
-          >
-            Все
-          </button>
-
-          <button
-            class="filter-btn"
-            type="button"
-            data-setting="history"
-            aria-pressed="false"
-          >
-            Реальная история
-          </button>
-
-          <button
-            class="filter-btn"
-            type="button"
-            data-setting="ds3"
-            aria-pressed="false"
-          >
-            Dark Souls 3
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="page-header">
-        <div class="container">
-          <h1>Доспехи и защитное снаряжение</h1>
-
-          <p>
-            Сравнение исторических европейских доспехов XIV–XV веков и защитного
-            снаряжения из Dark Souls 3.
-          </p>
-        </div>
-      </section>
-
-      <section class="catalog">
-        <div class="container">
-          <noscript>
+            <p>ИСТОРИЧЕСКАЯ ЗАЩИТА И ФАНТАСТИЧЕСКИЕ ДОСПЕХИ</p>
+            <h1>Доспехи: от исторической стали до пепла</h1>
             <p>
-              Для загрузки каталога и работы фильтров необходимо включить
-              JavaScript.
+                Исследование конструкции, защитных свойств и дизайна средневековых
+                доспехов и экипировки мира Dark Souls III.
             </p>
-          </noscript>
-
-          <div
-            id="armorCatalog"
-            class="catalog-grid"
-            aria-live="polite"
-            aria-busy="true"
-          >
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-          </div>
         </div>
-      </section>
-    </main>
+    </section>
+    <section class="catalog-controls">
+        <div class="container">
+            <h2>Фильтрация доспехов</h2>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; 2026 Codex of Steel & Ash</p>
-      </div>
-    </footer>
-  </body>
+            <div class="armor-filters">
+                <div class="filter-group">
+                    <label for="armorType">Тип доспеха</label>
+
+                    <select id="armorType">
+                        <option value="all">Все типы</option>
+                        <option value="plate">Латный доспех</option>
+                        <option value="chainmail">Кольчуга</option>
+                        <option value="medium">Средний доспех</option>
+                        <option value="light">Лёгкий доспех</option>
+                    </select>
+                </div>
+
+                <button type="button" id="resetArmorFilters">
+                    Сбросить фильтр
+                </button>
+            </div>
+
+            <p id="armorEmpty" class="empty-message" role="status" hidden>
+                Доспехи выбранного типа не найдены.
+            </p>
+        </div>
+    </section>
+    <section class="history-section" data-world="history">
+        <div class="container">
+            <h2>Исторический зал</h2>
+
+            <div class="armor-cards">
+                <article
+                        class="armor-card"
+                        data-type="plate"
+                >
+                    <h3>Полный латный доспех XV века</h3>
+
+                    <div class="armor-card__content">
+                        <img
+                                src="images/armor/History_Armor.jpg"
+                                alt="Полный латный доспех XV века"
+                        />
+
+                        <div class="armor-card__info">
+                            <div class="armor-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Комплект стальных пластин, анатомически подогнанных под
+                                    тело владельца. Подвижные соединения обеспечивали защиту
+                                    суставов, сохраняя необходимую мобильность. К XV веку
+                                    европейское латное снаряжение достигло высокого уровня
+                                    конструктивного развития.
+                                </p>
+                            </div>
+
+                            <div class="armor-card__characteristics">
+                                <h4>Характеристики</h4>
+
+                                <ul>
+                                    <li><span>Период:</span> XIV–XV века</li>
+                                    <li><span>Материал:</span> Железо и сталь</li>
+                                    <li><span>Масса:</span> Примерно 20–25 кг</li>
+                                    <li>
+                                        <span>Конструкция:</span> Система подвижных пластин
+                                    </li>
+                                    <li>
+                                        <span>Защита:</span> Высокая защита от режущих ударов
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="armor-card"
+                        data-type="chainmail"
+                >
+                    <h3>Средневековая кольчуга</h3>
+
+                    <div class="armor-card__content">
+                        <img
+                                src="images/armor/Chain_Mail.jpg"
+                                alt="Средневековая кольчуга"
+                        />
+
+                        <div class="armor-card__info">
+                            <div class="armor-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Гибкий доспех, состоящий из множества металлических колец,
+                                    соединённых между собой. Кольчуга обеспечивала хорошую
+                                    защиту от режущих воздействий, сохраняла подвижность и
+                                    могла использоваться самостоятельно или совместно с
+                                    другими элементами защиты.
+                                </p>
+                            </div>
+
+                            <div class="armor-card__characteristics">
+                                <h4>Характеристики</h4>
+
+                                <ul>
+                                    <li>
+                                        <span>Период:</span> Античность – позднее Средневековье
+                                    </li>
+                                    <li><span>Материал:</span> Железо и сталь</li>
+                                    <li>
+                                        <span>Конструкция:</span> Переплетённые металлические
+                                        кольца
+                                    </li>
+                                    <li>
+                                        <span>Соединение:</span> Клёпаные и цельные кольца
+                                    </li>
+                                    <li>
+                                        <span>Защита:</span> Эффективна против режущих ударов
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ds3-section" data-world="dark-souls">
+        <div class="container">
+            <h2>Горнило пепла</h2>
+
+            <div class="armor-cards">
+                <article
+                        class="armor-card"
+                        data-type="medium"
+                >
+                    <h3>Сет Вильгельма (Vilhelm's Set)</h3>
+
+                    <div class="armor-card__content">
+                        <img
+                                src="images/armor/Vilgelm_Armor_Set.jpg"
+                                alt="Сет Вильгельма из Dark Souls III"
+                        />
+
+                        <div class="armor-card__info">
+                            <div class="armor-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Чёрные доспехи Вильгельма, рыцаря Лондора, служившего трём
+                                    сёстрам — основательницам Чёрной церкви. Вильгельм был
+                                    особенно предан старшей из сестёр и получил известность
+                                    как хладнокровный палач. Комплект сочетает массивные
+                                    металлические элементы с тёмной тканью и обеспечивает
+                                    хорошую защиту, сохраняя при этом относительную
+                                    подвижность.
+                                </p>
+                            </div>
+
+                            <div class="armor-card__characteristics">
+                                <h4>Игровые характеристики</h4>
+
+                                <ul>
+                                    <li><span>Тип:</span> Средний доспех</li>
+                                    <li><span>Вес комплекта:</span> 26,1</li>
+                                    <li><span>Устойчивость:</span> 25,7</li>
+                                    <li><span>Физическая защита:</span> 25,5%</li>
+                                    <li><span>Защита от магии:</span> 19,2%</li>
+                                    <li><span>Защита от огня:</span> 24,6%</li>
+                                    <li><span>Защита от молнии:</span> 11,8%</li>
+                                    <li><span>Защита от тьмы:</span> 22,7%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article
+                        class="armor-card"
+                        data-type="light"
+                >
+                    <h3>Сет рыцарей Дранга (Drang Set)</h3>
+
+                    <div class="armor-card__content">
+                        <img
+                                src="images/armor/Doran%60s_armor_set.jpg"
+                                alt="Сет рыцарей Дранга из Dark Souls III"
+                        />
+
+                        <div class="armor-card__info">
+                            <div class="armor-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Доспехи рыцарей Дранга, считающихся потомками народа из
+                                    земель, связанных с легендой о связывании Первого Пламени.
+                                    Несмотря на небольшой вес, комплект обеспечивает достойную
+                                    защиту благодаря усилению редкой геистсталью. Когда-то
+                                    рыцари Дранга были грозными наёмниками, однако
+                                    предательство привело к их падению и окончательному
+                                    разделению.
+                                </p>
+                            </div>
+
+                            <div class="armor-card__characteristics">
+                                <h4>Игровые характеристики</h4>
+
+                                <ul>
+                                    <li><span>Тип:</span> Лёгкий доспех</li>
+                                    <li><span>Вес комплекта:</span> 11,0</li>
+                                    <li><span>Устойчивость:</span> 3,3</li>
+                                    <li><span>Физическая защита:</span> 16,1%</li>
+                                    <li><span>Защита от магии:</span> 18,0%</li>
+                                    <li><span>Защита от огня:</span> 13,9%</li>
+                                    <li><span>Защита от молнии:</span> 20,2%</li>
+                                    <li><span>Защита от тьмы:</span> 18,0%</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <p>CODEX OF STEEL & ASH</p>
+    </div>
+</footer>
+</body>
 </html>

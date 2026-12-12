@@ -1,128 +1,131 @@
 <!doctype html>
 
 <html lang="ru" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+    <meta charset="UTF-8"/>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
     <title>Codex of Steel & Ash</title>
 
     <meta
-      name="description"
-      content="Исследование средневекового вооружения, доспехов реальной истории и мира Dark Souls 3."
+            name="description"
+            content="Исследование средневекового вооружения, доспехов реальной истории и мира Dark Souls 3."
     />
     <script src="scripts/main.js" defer></script>
+    <script src="scripts/theme.js" defer></script>
+    <script src="scripts/app.js" defer></script>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="styles/variables.css" />
+    <link rel="stylesheet" href="styles/variables.css"/>
+    <link rel="stylesheet" href="styles/home.css"/>
+    <link rel="stylesheet" href="styles/base.css"/>
+    <link rel="stylesheet" href="styles/layout.css"/>
+</head>
 
-    <link rel="stylesheet" href="styles/main.css" />
-  </head>
-
-  <body>
-    <header class="header">
-      <div class="header__container container">
+<body>
+<header class="header">
+    <div class="header__container container">
         <a href="index.html" class="header__logo">
-          <span aria-hidden="true">⚔️</span>
-          Codex of Steel & Ash
+            <span aria-hidden="true">⚔️</span>
+            Codex of Steel & Ash
         </a>
 
         <nav aria-label="Основная навигация">
-          <ul class="header__menu">
-            <li>
-              <a href="index.html" class="active" aria-current="page"
-                >Главная
-              </a>
-            </li>
+            <ul class="header__menu">
+                <li>
+                    <a href="index.html" class="active" aria-current="page"
+                    >Главная
+                    </a>
+                </li>
 
-            <li><a href="history.html">История</a></li>
+                <li><a href="history.html">История</a></li>
 
-            <li><a href="weapons.html">Оружейная</a></li>
+                <li><a href="weapons.html">Оружейная</a></li>
 
-            <li><a href="armor.html">Доспехи</a></li>
+                <li><a href="armor.html">Доспехи</a></li>
 
-            <li><a href="spells.html">Гримуар</a></li>
-          </ul>
+                <li><a href="spells.html">Гримуар</a></li>
+            </ul>
         </nav>
 
         <button id="themeToggle" type="button" aria-label="Переключить тему">
-          🕯️
+            🕯️
         </button>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="container">
-          <p>Интерактивный веб-кодекс</p>
-          <h1>Сталь, Пепел и Древнее Колдовство</h1>
-          <p>
-            Погрузитесь в сопоставление исторического рыцарства XIV–XV веков и
-            мрачного мира Dark Souls 3. Изучите физику доспехов, реальные
-            характеристики оружия и представления о средневековой алхимии.
-          </p>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <div class="container hero__container">
+            <p>Интерактивный веб-кодекс</p>
+            <h1>Сталь, Пепел и Древнее Колдовство</h1>
+            <p>
+                Погрузитесь в сопоставление исторического рыцарства XIV–XV веков и
+                мрачного мира Dark Souls 3. Изучите физику доспехов, реальные
+                характеристики оружия и представления о средневековой алхимии.
+            </p>
         </div>
-      </section>
-      <section class="world-selection">
+    </section>
+    <section class="world-selection">
         <div class="container">
-          <h2>Выбор пути</h2>
-          <p>«Выберите мир, который хотите исследовать»</p>
-          <div class="cards">
-            <article class="world-card" id="history">
-              <h3>Исторический зал</h3>
-              <img
-                src="images/home/Throne%20hall.jpg"
-                alt="Замок Спишский град"
-              />
-              <p>
-                «Реальная история средневекового вооружения, доспехов, военного
-                дела и представлений о магии».
-              </p>
-              <button type="button" class="btn" data-world="history">
-                Исследовать историю
-              </button>
-            </article>
-            <article class="world-card" id="darkSouls">
-              <h3>Горнило пепла</h3>
-              <img src="images/home/Fire%20Temple.jpg" alt="Fire place" />
-              <p>
-                «Мрачный мир Dark Souls 3. Легендарное оружие, тяжёлые доспехи,
-                магия и история угасающего мира»
-              </p>
-              <button type="button" class="btn" data-world="dark-souls">
-                Войти в горнило
-              </button>
-            </article>
-          </div>
+            <h2>Выбор пути</h2>
+            <p>«Выберите мир, который хотите исследовать»</p>
+            <div class="cards">
+                <article class="world-card" id="history">
+                    <h3>Исторический зал</h3>
+                    <img
+                            src="images/home/Throne%20hall.jpg"
+                            alt="Замок Спишский град"
+                    />
+                    <p>
+                        «Реальная история средневекового вооружения, доспехов, военного
+                        дела и представлений о магии».
+                    </p>
+                    <button type="button" class="btn" data-world="history">
+                        Исследовать историю
+                    </button>
+                </article>
+                <article class="world-card" id="darkSouls">
+                    <h3>Горнило пепла</h3>
+                    <img src="images/home/Fire%20Temple.jpg" alt="Fire place"/>
+                    <p>
+                        «Мрачный мир Dark Souls 3. Легендарное оружие, тяжёлые доспехи,
+                        магия и история угасающего мира»
+                    </p>
+                    <button type="button" class="btn" data-world="dark-souls">
+                        Войти в горнило
+                    </button>
+                </article>
+            </div>
+            <div class="compare-worlds">
+                <button type="button" class="btn" id="compareWorlds">
+                    ⚔ Сравнить оба мира
+                </button>
+            </div>
         </div>
-      </section>
+    </section>
 
-      <section class="quote-section">
+    <section class="quote-section">
         <div class="container quote-section__container">
-          <div class="quote-section__content">
-            <h2>Заветы предков</h2>
-            <blockquote class="quote-section__text">
-              «Сталь не обладает собственным мнением. Лишь рука, направляющая
-              её, судит поступки.»
-            </blockquote>
-            <cite class="quote-section__author"
-              >Жан де Семи, Рыцарский Трактат (1408 г.)</cite
-            >
-          </div>
-          <button class="btn quote-section__btn" id="nextQuote">
-            Прочесть мудрость
-          </button>
+            <div class="quote-section__content">
+                <h2>Заветы предков</h2>
+                <blockquote class="quote-section__text"></blockquote>
+                <cite class="quote-section__author"></cite>
+            </div>
+            <button class="btn quote-section__btn" id="nextQuote">
+                Прочесть мудрость
+            </button>
         </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="container">
+    </section>
+</main>
+<footer class="footer">
+    <div class="container">
         <p>CODEX OF STEEL & ASH</p>
-      </div>
-    </footer>
-  </body>
+    </div>
+</footer>
+</body>
 </html>

@@ -1,124 +1,268 @@
 <!doctype html>
 <html lang="ru" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8"/>
 
-    <title>Оружейная — Codex of Steel & Ash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Codex of Steel & Ash</title>
 
     <meta
-      name="description"
-      content="Сравнение исторического средневекового оружия и вооружения Dark Souls 3."
+            name="description"
+            content="Исследование средневекового вооружения, доспехов реальной истории и мира Dark Souls 3."
     />
+    <script src="scripts/main.js" defer></script>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles/variables.css" />
-    <link rel="stylesheet" href="styles/main.css" />
-  </head>
 
-  <body>
-    <header class="header">
-      <div class="container header__container">
+    <link rel="stylesheet" href="styles/variables.css"/>
+
+    <link rel="stylesheet" href="styles/layout.css"/>
+    <link rel="stylesheet" href="styles/base.css"/>
+    <link rel="stylesheet" href="styles/weapons.css"/>
+</head>
+
+<body>
+<header class="header">
+    <div class="header__container container">
         <a href="index.html" class="header__logo">
-          <span aria-hidden="true">⚔️</span>
-          Codex of Steel & Ash
+            <span aria-hidden="true">⚔️</span>
+            Codex of Steel & Ash
         </a>
 
         <nav aria-label="Основная навигация">
-          <ul class="header__menu">
-            <li><a href="index.html">Главная</a></li>
-            <li><a href="history.html">История</a></li>
-            <li>
-              <a href="weapons.html" class="active" aria-current="page"
-                >Оружейная</a
-              >
-            </li>
-            <li><a href="armor.html">Доспехи</a></li>
-            <li><a href="spells.html">Гримуар</a></li>
-          </ul>
+            <ul class="header__menu">
+                <li>
+                    <a href="index.html">Главная </a>
+                </li>
+
+                <li><a href="history.html">История</a></li>
+
+                <li>
+                    <a href="weapons.html" class="active" aria-current="page"
+                    >Оружейная</a
+                    >
+                </li>
+
+                <li><a href="armor.html">Доспехи</a></li>
+
+                <li><a href="spells.html">Гримуар</a></li>
+            </ul>
         </nav>
 
         <button id="themeToggle" type="button" aria-label="Переключить тему">
-          🌙
+            🕯️
         </button>
-      </div>
-
-      <div class="filter-bar">
+    </div>
+</header>
+<main>
+    <section class="topic">
         <div class="container">
-          <span>Сеттинг:</span>
-
-          <button
-            class="filter-btn active"
-            type="button"
-            data-setting="all"
-            aria-pressed="true"
-          >
-            Все
-          </button>
-
-          <button
-            class="filter-btn"
-            type="button"
-            data-setting="history"
-            aria-pressed="false"
-          >
-            Реальная история
-          </button>
-
-          <button
-            class="filter-btn"
-            type="button"
-            data-setting="ds3"
-            aria-pressed="false"
-          >
-            Dark Souls 3
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="page-header">
-        <div class="container">
-          <h1>Интерактивный арсенал</h1>
-
-          <p>
-            Сравнение исторического и игрового вооружения: масса, типы урона,
-            требования к характеристикам и особенности конструкции.
-          </p>
-        </div>
-      </section>
-
-      <section class="catalog">
-        <div class="container">
-          <noscript>
+            <p>СРЕДНЕВЕКОВОЕ ОРУЖИЕ И АРСЕНАЛ ЛОРДРАНА</p>
+            <h1>Оружие: от рыцарской стали до клинков пепла</h1>
             <p>
-              Для загрузки каталога и работы фильтров необходимо включить
-              JavaScript.
+                История развития средневекового холодного оружия, особенности
+                конструкции клинков и легендарное оружие мира Dark Souls III.
             </p>
-          </noscript>
-
-          <div
-            id="weaponsCatalog"
-            class="catalog-grid"
-            aria-live="polite"
-            aria-busy="true"
-          >
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-          </div>
         </div>
-      </section>
-    </main>
+    </section>
+    <section class="catalog-controls">
+        <div class="container">
+            <label for="weaponSearch">Поиск оружия</label>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; 2026 Codex of Steel & Ash</p>
-      </div>
-    </footer>
-  </body>
+            <input
+                    type="search"
+                    id="weaponSearch"
+                    placeholder="Введите название оружия..."
+                    autocomplete="off"
+            >
+
+            <p id="weaponEmpty" class="empty-message" hidden>
+                Оружие не найдено.
+            </p>
+        </div>
+    </section>
+    <section class="history-section" data-world="history">
+        <div class="container">
+            <h2>Исторический зал</h2>
+
+            <div class="weapon-cards">
+                <article class="weapon-card">
+                    <h3>Одноручный рыцарский меч</h3>
+
+                    <div class="weapon-card__content">
+                        <img
+                                src="images/weapons/One-handed_sword.jpeg"
+                                alt="Средневековый одноручный рыцарский меч"
+                        />
+
+                        <div class="weapon-card__info">
+                            <div class="weapon-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Классический европейский рыцарский меч, широко
+                                    применявшийся в Средние века. Обладает прямым обоюдоострым
+                                    клинком, одной рукоятью и развитой крестовиной.
+                                    Предназначался для использования одной рукой, в том числе
+                                    в сочетании со щитом. Благодаря универсальности подходил
+                                    как для рубящих, так и для колющих ударов.
+                                </p>
+                            </div>
+
+                            <div class="weapon-card__characteristics">
+                                <h4>Характеристики</h4>
+
+                                <ul>
+                                    <li><span>Период:</span> Вторая половина XIV века</li>
+                                    <li><span>Материал:</span> Сталь, медь, шнур</li>
+                                    <li><span>Общая длина:</span> 95,4 см</li>
+                                    <li><span>Длина клинка:</span> 67,8 см</li>
+                                    <li><span>Масса:</span> 1,36 кг</li>
+                                    <li><span>Тип:</span> Одноручный меч</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="weapon-card">
+                    <h3>Полуторный меч</h3>
+
+                    <div class="weapon-card__content">
+                        <img
+                                src="images/weapons/One_And_A_Half_Sword.jpeg"
+                                alt="Средневековый полуторный меч"
+                        />
+
+                        <div class="weapon-card__info">
+                            <div class="weapon-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Длинноклинковое оружие, получившее распространение в
+                                    Европе в позднем Средневековье. Отличается прямым
+                                    обоюдоострым клинком и удлинённой рукоятью, позволяющей
+                                    использовать как одну, так и обе руки. Сочетает рубящие и
+                                    колющие техники. В эпоху развитого пластинчатого доспеха
+                                    геометрия клинка всё чаще учитывала необходимость точных
+                                    уколов в уязвимые промежутки защиты.
+                                </p>
+                            </div>
+
+                            <div class="weapon-card__characteristics">
+                                <h4>Характеристики</h4>
+
+                                <ul>
+                                    <li><span>Период:</span> 1370–1400 годы</li>
+                                    <li><span>Материал:</span> Железо и сталь</li>
+                                    <li><span>Общая длина:</span> 131,8 см</li>
+                                    <li><span>Длина клинка:</span> 103,2 см</li>
+                                    <li><span>Масса:</span> 1,693 кг</li>
+                                    <li><span>Тип:</span> Полуторный меч</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ds3-section" data-world="dark-souls">
+        <div class="container">
+            <h2>Горнило пепла</h2>
+
+            <div class="weapon-cards">
+                <article class="weapon-card">
+                    <h3>Ирритильский прямой меч</h3>
+
+                    <div class="weapon-card__content">
+                        <img
+                                src="images/weapons/Iritil_sword.jpg"
+                                alt="Ирритильский прямой меч из Dark Souls III"
+                        />
+
+                        <div class="weapon-card__info">
+                            <div class="weapon-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Прямой меч, которым вооружены рыцари-изгои Холодной
+                                    долины. Оружие окутано вечным морозом и обладает
+                                    способностью вызывать обморожение у противников. Его
+                                    холодная сила отражает проклятие, которому подвергаются
+                                    рыцари под влиянием чёрных глаз понтифика Саливана. Каждый
+                                    из них обречён со временем превратиться в чудовище.
+                                </p>
+                            </div>
+
+                            <div class="weapon-card__characteristics">
+                                <h4>Игровые характеристики</h4>
+
+                                <ul>
+                                    <li><span>Тип:</span> Прямой меч</li>
+                                    <li><span>Вес:</span> 4,0</li>
+                                    <li><span>Физический урон:</span> 124</li>
+                                    <li><span>Обморожение:</span> 55</li>
+                                    <li><span>Прочность:</span> 80</li>
+                                    <li><span>Сила:</span> 12</li>
+                                    <li><span>Ловкость:</span> 14</li>
+                                    <li><span>Навык:</span> Стойка (Stance)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="weapon-card">
+                    <h3>Священный меч Лотрика</h3>
+
+                    <div class="weapon-card__content">
+                        <img
+                                src="images/weapons/Lotric_Holy_sword.jpg"
+                                alt="Священный меч Лотрика из Dark Souls III"
+                        />
+
+                        <div class="weapon-card__info">
+                            <div class="weapon-card__description">
+                                <h4>Описание</h4>
+                                <p>
+                                    Прямой меч младшего принца Лотрика, благословлённый Эммой
+                                    и наделённый мощной магией. Это платиновое оружие
+                                    предназначалось принцу, которому предстояло стать
+                                    достойным наследником и связать Первое Пламя. Однако
+                                    судьба распорядилась иначе. Особенность меча — способность
+                                    высвобождать священный свет, нанося противникам удар на
+                                    расстоянии.
+                                </p>
+                            </div>
+
+                            <div class="weapon-card__characteristics">
+                                <h4>Игровые характеристики</h4>
+
+                                <ul>
+                                    <li><span>Тип:</span> Прямой меч</li>
+                                    <li><span>Вес:</span> 4,0</li>
+                                    <li><span>Физический урон:</span> 107</li>
+                                    <li><span>Прочность:</span> 80</li>
+                                    <li><span>Сила:</span> 10</li>
+                                    <li><span>Ловкость:</span> 18</li>
+                                    <li><span>Вера:</span> 14</li>
+                                    <li><span>Навык:</span> Священный свет Лотрика</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <p>CODEX OF STEEL & ASH</p>
+    </div>
+</footer>
+</body>
 </html>
