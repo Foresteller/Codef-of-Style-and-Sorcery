@@ -1,0 +1,161 @@
+.history-section,
+.ds3-section {
+    margin-bottom: 48px;
+}
+
+.history-section h2,
+.ds3-section h2 {
+    color: var(--accent-gold);
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+
+.weapon-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.weapon-card {
+    padding: 24px;
+    border: 1px solid var(--bg-hover);
+    background-color: var(--bg-secondary);
+    border-radius: 7px;
+    transition: border-color var(--transition-fast);
+}
+
+.weapon-card:hover {
+    border-color: var(--accent-gold);
+}
+
+.weapon-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+    color: var(--text-main);
+}
+
+.weapon-card__content {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.weapon-card img {
+    width: 100%;
+    object-fit: contain;
+    background-color: var(--bg-primary);
+    border-radius: 7px;
+}
+
+.weapon-card__info h4 {
+    color: var(--accent-gold);
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.weapon-card__description {
+    margin-bottom: 24px;
+}
+
+.weapon-card__description p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.weapon-card__characteristics ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weapon-card__characteristics li {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.weapon-card__characteristics li span {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.catalog-controls {
+    margin: 35px 0;
+}
+
+.catalog-controls .container {
+    text-align: center;
+}
+
+.catalog-controls label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+}
+
+.catalog-controls input {
+    width: min(100%, 450px);
+    padding: 13px 18px;
+
+    color: var(--text-main);
+    background-color: var(--bg-secondary);
+
+    border: 1px solid rgba(201, 160, 80, 0.3);
+    border-radius: 5px;
+
+    font: inherit;
+
+    transition: border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.catalog-controls input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 10px rgba(201, 160, 80, 0.15);
+}
+
+.empty-message {
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .history-section,
+    .ds3-section {
+        margin-bottom: 32px;
+    }
+
+    .history-section h2,
+    .ds3-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .weapon-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .weapon-card {
+        padding: 18px;
+    }
+
+    .weapon-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .weapon-card__content {
+        grid-template-columns: 1fr;
+    }
+
+    .weapon-card img {
+        height: 280px;
+        min-height: auto;
+    }
+
+    .catalog-controls input {
+        width: 100%;
+    }
+}

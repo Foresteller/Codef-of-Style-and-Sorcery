@@ -1,0 +1,127 @@
+.history-section, .ds3-section {
+    margin-bottom: 48px;
+}
+
+.history-section h2, .ds3-section h2 {
+    color: var(--accent-gold);
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+
+.myth-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.myth-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--bg-hover);
+    background-color: var(--bg-secondary);
+    border-radius: 7px;
+}
+
+.myth-card p:first-child {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.myth-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.myth {
+    border: 1px solid rgba(220, 70, 70, 0.25);
+    background-color: rgba(120, 35, 35, 0.12);
+    border-radius: 7px;
+    padding: 16px;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.myth h4 {
+    color: crimson;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.myth p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.myth-card .btn {
+    margin-top: auto;
+    padding: 12px;
+    border-radius: 7px;
+    background-color: var(--bg-card);
+    color: var(--accent-gold);
+    transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.myth-card .btn:hover {
+    color: var(--bg-hover);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.truth {
+    border: 1px solid rgba(40, 180, 130, 0.25);
+    background-color: rgba(20, 110, 80, 0.12);
+    border-radius: 7px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.truth h4 {
+    color: green;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.truth p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .header__container {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 0;
+        justify-content: center;
+    }
+
+    .history-section,
+    .ds3-section {
+        margin-bottom: 32px;
+    }
+
+    .history-section h2,
+    .ds3-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .myth-card {
+        padding: 18px;
+    }
+
+    .myth-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .myth,
+    .truth {
+        padding: 12px;
+    }
+}
