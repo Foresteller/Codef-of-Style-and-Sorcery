@@ -13,6 +13,6 @@ A multi-page website dedicated to medieval weapons, armor, historical periods, a
 ## Installation
 
 ```bash
-git clone https://github.com/foresteller/Codex-of-steel-and-Sorcery.git
+git clone git@github.com:Foresteller/Codef-of-Style-and-Sorcery.git
 cd "Codex of steel and Sorcery"
 ```
